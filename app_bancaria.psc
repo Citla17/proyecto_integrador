@@ -4,7 +4,7 @@ Algoritmo acceso_cuenta
 	Definir encontrado Como Logico
 	Dimension cuentas[5], nip[5]
 	
-	//Asignación directa de números de cuentas y NIP
+	//AsignaciÃ³n directa de nÃºmeros de cuentas y NIP
 	cuentas[1] <- 309191051
 	cuentas[2] <- 309191052
 	cuentas[3] <- 309191053
@@ -16,8 +16,8 @@ Algoritmo acceso_cuenta
 	nip[3] <- 3333
 	nip[4] <- 4444
 	nip[5] <- 5555
-	Escribir "Bienvenido, por favor, ingrese su número de cuenta"
-	//Buscar número de cuenta dentro del array de cuentas
+	Escribir "Bienvenido, por favor, ingrese su nÃºmero de cuenta"
+	//Buscar nÃºmero de cuenta dentro del array de cuentas
 	Leer num_cuenta
 	Imprimir num_cuenta
 	Para i<-1 Hasta 5 Hacer
@@ -36,16 +36,16 @@ Algoritmo acceso_cuenta
 			Escribir "NIP incorrecto, vuelva a intentarlo"
 			Leer nip_ingresado
 		FinMientras
-		Escribir "--------------------MENÚ--------------------"
+		Escribir "--------------------MENÃš--------------------"
 		Escribir "1. Consultar saldo"
 		Escribir "2. Depositar dinero"
 		Escribir "3. Retirar dinero"
 		Escribir "4. Hacer una transferencia"
-		Escribir "5. Finalizar aplicación"
-		Escribir "Escriba el número de la transacción que desea realizar."
+		Escribir "5. Finalizar aplicaciÃ³n"
+		Escribir "Escriba el nÃºmero de la transacciÃ³n que desea realizar."
 		Leer menu_banco
 		Escribir menu_banco
 	SiNo
-		Escribir "Esta cuenta no está registrada, favor de pasar a atención al cliente."
+		Escribir "Esta cuenta no estÃ¡ registrada, favor de pasar a atenciÃ³n al cliente."
 	FinSi
 FinAlgoritmo
