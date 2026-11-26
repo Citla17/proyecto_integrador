@@ -2,7 +2,7 @@ Algoritmo acceso_cuenta
 	//Definir varibables
 	Definir num_cuenta, nip_ingresado, usuario, menu_banco Como Entero
 	Definir encontrado Como Logico
-	Dimension cuentas[5], nip[5]
+	Dimension cuentas[5], nip[5],Icantidad_Dcuenta[5]
 	
 	//Asignación directa de números de cuentas y NIP
 	cuentas[1] <- 309191051
@@ -16,6 +16,13 @@ Algoritmo acceso_cuenta
 	nip[3] <- 3333
 	nip[4] <- 4444
 	nip[5] <- 5555
+
+	Icantidad_Dcuenta[1]<-123232
+	Icantidad_Dcuenta[2]<-532253
+	Icantidad_Dcuenta[3]<-433232
+	Icantidad_Dcuenta[4]<-232323
+	Icantidad_Dcuenta[5]<-123232
+
 	Escribir "Bienvenido, por favor, ingrese su número de cuenta"
 	//Buscar número de cuenta dentro del array de cuentas
 	Leer num_cuenta
