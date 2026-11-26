@@ -1,3 +1,14 @@
+SubProceso ConsultaSaldo
+	escribir "Consulta de Saldo"
+	escribir"Numero de cuenta: ", num_cuentas
+	escribir "Saldo disponible: $", Icantidad_Dcuenta
+	
+	si saldo =0 Entonces
+		escribir"Sin saldo"
+		
+	FinSi
+FinSubProceso
+
 Algoritmo acceso_cuenta
 	//Definir varibables
 	Definir num_cuenta, nip_ingresado, usuario, menu_banco Como Entero
@@ -16,13 +27,13 @@ Algoritmo acceso_cuenta
 	nip[3] <- 3333
 	nip[4] <- 4444
 	nip[5] <- 5555
-
+	
 	Icantidad_Dcuenta[1]<-123232
 	Icantidad_Dcuenta[2]<-532253
 	Icantidad_Dcuenta[3]<-433232
 	Icantidad_Dcuenta[4]<-232323
 	Icantidad_Dcuenta[5]<-123232
-
+	
 	Escribir "Bienvenido, por favor, ingrese su número de cuenta"
 	//Buscar número de cuenta dentro del array de cuentas
 	Leer num_cuenta
@@ -51,8 +62,13 @@ Algoritmo acceso_cuenta
 		Escribir "5. Finalizar aplicación"
 		Escribir "Escriba el número de la transacción que desea realizar."
 		Leer menu_banco
+		Segun menu_banco
+			1:
+				ConsultaSaldo;
+		FinSegun
 		Escribir menu_banco
 	SiNo
 		Escribir "Esta cuenta no está registrada, favor de pasar a atención al cliente."
 	FinSi
 FinAlgoritmo
+
