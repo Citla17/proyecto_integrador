@@ -1,3 +1,15 @@
+SubProceso MostrarMenu(nombres, precios)
+    Definir i Como Entero
+	Escribir "===== MAQUINA EXPENDEDORA ====="
+	Escribir 'Bienvenido(a), tenemos disponibles las siguientes refrescantes opciones:'
+    Para i <- 1 Hasta 5 Hacer
+        Escribir i, ". ", nombres[i], " - $", precios[i]
+    FinPara
+	Escribir '6. Finalizar y mostrar reporte'
+	Escribir 'Por favor, seleccione el numero del producto que desea comprar:'	
+FinSubProceso
+
+
 Algoritmo Maquina_expendedora
 	// DEFINICION DE VARIABLES
 	Definir nombres Como Cadena
@@ -33,14 +45,7 @@ Algoritmo Maquina_expendedora
 	// CICLO PRINCIPAL DE LA MAQUINA EXPENDEDORA
 	Mientras Opcion<>6 Hacer
 		// SELECCION DEL PRODUCTO
-		Escribir '===== MAQUINA EXPENDEDORA ====='
-		Escribir 'Bienvenido(a), tenemos disponibles las siguientes refrescantes opciones:'
-		Para i<-1 Hasta 5 Con Paso 1 Hacer
-			Escribir i, '. ', nombres[i], ' - $', precios[i]
-		FinPara
-		Escribir '6. Finalizar y mostrar reporte'
-		Escribir 'Por favor, seleccione el numero del producto que desea comprar:'
-		Leer Opcion
+		MostrarMenu(nombres, precios)
 		Limpiar Pantalla
 		Si Opcion>=1 Y Opcion<=5 Entonces
 			Precio <- precios[Opcion]
@@ -54,7 +59,7 @@ Algoritmo Maquina_expendedora
 			Mientras MontoIngresado<Precio Hacer
 				Escribir 'Escriba el monto de la moneda ingresada:'
 				Leer Moneda
-				Si Moneda=1 O Moneda=2 O Moneda=5 O Moneda=10 Entonces
+				Si validarmoneda(Moneda) Entonces
 					MontoIngresado <- MontoIngresado+Moneda
 				SiNo
 					Escribir 'Moneda no valida'
@@ -77,14 +82,14 @@ Algoritmo Maquina_expendedora
 				FinSi
 			FinMientras
 			// CALCULO DEL CAMBIO
-			Cambio <- MontoIngresado-Precio
+			cambio <- CalcularCambio(MontoIngresado, precio)
 			Escribir 'Pago completado.'
 			Escribir 'Su cambio es: $', Cambio
 			Escribir 'Retire su producto: ', nombres[Opcion]
 			// REGISTRO DE LA VENTA
 			ventas[Opcion] <- ventas[Opcion]+1
 			Escribir 'Gracias por su compra.'
-			Escribir 'Presione enter para regresar al menú de opciones.'
+			Escribir 'Presione enter para regresar al menÃº de opciones.'
 			Esperar Tecla
 			Limpiar Pantalla
 		SiNo
@@ -133,3 +138,15 @@ Algoritmo Maquina_expendedora
 	FinPara
 	Escribir '========================================'
 FinAlgoritmo
+
+Funcion cambio <- CalcularCambio (MontoIngresado, precio)
+	cambio <- MontoIngresado- precio
+FinFuncion
+
+Funcion validar<-validarmoneda (Moneda)
+	Si Moneda=1 O Moneda=2 O Moneda=5 O Moneda=10 Entonces
+		validar<-Verdadero
+	SiNo
+		validar<-Falso
+	FinSi
+FinFuncion
