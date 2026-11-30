@@ -1,6 +1,158 @@
+//MENU BANCO
+SubProceso menu_banco (usuario, saldo_usuario)
+	Limpiar Pantalla
+	Definir selec_menu Como Entero
+	Escribir "--------------------MENÚ--------------------"
+	Escribir "1. Consultar saldo"
+	Escribir "2. Depositar dinero"
+	Escribir "3. Retirar dinero"
+	Escribir "4. Hacer una transferencia"
+	Escribir "5. Finalizar aplicación"
+	Escribir "Escriba el número de la transacción que desea realizar."
+	Leer selec_menu
+	Segun selec_menu
+		1:
+			ConsultaSaldo(usuario, saldo_usuario)
+		2:
+			Deposito(usuario, saldo_usuario)
+		3:
+			Escribir "Ingresar la cantidad a retirar"
+			Leer Icant_ret
+			Retiro(usuario, saldo_cuenta, Icant_ret)
+		4:
+		
+		5:
+			//Mientras menu_banco <> 5 Hacer
+				
+			//FinMientras
+	FinSegun
+FinSubProceso
+	
+//CONSULTA DE SALDO
+SubProceso ConsultaSaldo (usuario, saldo_usuario)
+	//Este subproceso necesita 3 argumentos. El usuario, el arreglo que queremos consultar y la longitud del arreglo.
+	//El usuario lo definimos en la función principal.
+	//El usuario es un número del 1 al 5 indicando el slot del arreglo en el que se guarda la información del usuario que estamos consultando.
+	Definir continuar Como Entero
+	Escribir saldo_usuario
+	Escribir "----------Consulta de Saldo----------"
+	Si saldo_usuario = 0 Entonces //Le estamos pidiendo que revise el arreglo saldo_cuenta en el slot del usuario consultado
+		Escribir "Estimado cliente, no cuenta con saldo en su cuenta."
+	SiNo
+		Escribir "Su saldo es de: ", saldo_usuario, " pesos."
+	FinSi
+	Escribir "¿Quiere realizar otra transacción?"
+	Escribir "Escriba 1 para sí y 2 para no."
+	Leer continuar
+	Si continuar = 1
+		menu_banco(usuario, saldo_usuario)
+	SiNo
+		Escribir "Gracias por su visita."
+	FinSi
+FinSubProceso
+
+//DEPÓSITOS
+SubProceso Deposito(usuario, saldo_usuario)
+	Definir cant_deposito Como Real
+	Definir continuar Como Entero
+	Escribir "Por favor, ingrese la cantidad que desea depositar a su cuenta."
+	Leer cant_deposito
+	saldo_usuario <- saldo_usuario + cant_deposito
+	Escribir "Su nuevo saldo es de $",saldo_usuario," pesos."
+	Escribir "¿Quiere realizar otra transacción?"
+	Escribir "Escriba 1 para sí y 2 para no."
+	Leer continuar
+	Si continuar = 1
+		menu_banco(usuario, saldo_usuario)
+	SiNo
+		Escribir "Gracias por su visita."
+	FinSi
+FinSubProceso
+
+//RETIROS
+SubProceso Retiro(usuario, saldo_cuenta, Icant_ret)
+	si saldo_cuenta[usuario] = 0 y saldo_cuenta[usuario] < Icant_ret Entonces
+		Escribir "Saldo insuficiente, porfavor escribir otra cantidad"
+	SiNo
+		saldo_cuenta[usuario]<-saldo_cuenta[usuario] - Icant_ret
+		Escribir "La cantidad retirada es de $",Icant_ret
+		Escribir "Su nuevo saldo es de $",saldo_cuenta[usuario]," pesos."
+	FinSi
+FinSubProceso
+
+//TRANSFERENCIAS 
+SubProceso Transferencia(usuario, saldo_cuenta, Icant_transfer, destino)
+    Si saldo_cuenta[usuario] < Icant_transfer Entonces
+        Escribir "Saldo insuficiente, por favor escribir otra cantidad"
+    SiNo
+        saldo_cuenta[usuario] <- saldo_cuenta[usuario] - Icant_transfer
+        saldo_cuenta[destino] <- saldo_cuenta[destino] + Icant_transfer
+        Escribir "La cantidad transferida es de $", Icant_transfer
+        Escribir "Su nuevo saldo es de $", saldo_cuenta[usuario], " pesos."
+    FinSi
+FinSubProceso
+
+//APP BANCARIA
 SubProceso banco
 	Escribir "-------------------- APP BANCARIA --------------------"
+	//Definir varibables
+	Definir num_cuenta, nip_ingresado, usuario, destino Como Entero
+	Definir saldo_usuario, Icant_dep, Icant_ret, Icant_transfer Como Real
+	Definir encontrado Como Logico
+	Dimension cuentas[5], nip[5],saldo_cuenta[5]
 	
+	//Asignación directa de números de cuentas y NIP
+	cuentas[1] <- 309191051
+	cuentas[2] <- 309191052
+	cuentas[3] <- 309191053
+	cuentas[4] <- 309191054
+	cuentas[5] <- 309191055
+	
+	nip[1] <- 1111
+	nip[2] <- 2222
+	nip[3] <- 3333
+	nip[4] <- 4444
+	nip[5] <- 5555
+	
+	saldo_cuenta[1]<-10000
+	saldo_cuenta[2]<-20000
+	saldo_cuenta[3]<-30000
+	saldo_cuenta[4]<-40000
+	saldo_cuenta[5]<-50000
+	
+	Escribir "Bienvenido, por favor, ingrese su número de cuenta"
+	//Buscar número de cuenta dentro del array de cuentas
+	Leer num_cuenta
+	//Imprimir num_cuenta
+	//En el siguiente para le estoy pidiendo que busque qué slot del arreglo cuentas coincide con la cuenta ingresada.
+	Para i<-1 Hasta 5 Hacer
+		Si cuentas[i] = num_cuenta Entonces
+			usuario<-i
+			//Cuando encuentra el slot, asigna a usuario el número de slot.
+			//Por ejemplo, si num_cuenta coincidió con la cuenta registrada en el slot 2 del array cuentas, el usuario sería 2
+			//Como en todos los arrays la información de ese usuario está en el slot 2, podemos reutilizar "usuario" para recobrar esa información en los diferentes arreglos.
+			encontrado <- verdadero
+		FinSi
+	FinPara
+	//Imprimir encontrado
+	Imprimir usuario //Les dejo impreso el usuario para que revisen como funciona esta parte, en el código final no debería imprimirse
+	Si encontrado = verdadero Entonces
+		Escribir "Cuenta válida, por favor ingrese su NIP"
+		Leer nip_ingresado
+		Mientras nip_ingresado <> nip[usuario]
+			Escribir "NIP incorrecto, vuelva a intentarlo"
+			Leer nip_ingresado
+		FinMientras
+		saldo_usuario <- saldo_cuenta[usuario]
+		Escribir usuario
+		Escribir saldo_usuario
+		//Limpiar Pantalla
+		Escribir "Bienvenido a su cuenta. ¿En qué podemos ayudarle?"
+		//Limpiar Pantalla
+		menu_banco(usuario, saldo_usuario)
+	SiNo
+		Escribir "Esta cuenta no está registrada, favor de pasar a atención al cliente."
+	FinSi
 FinSubProceso
 
 SubProceso Maquina_expendedora
@@ -99,6 +251,7 @@ SubProceso Maquina_expendedora
 			FinSi
 		FinSi
 	FinMientras
+	
 	// DETERMINACION DEL PRODUCTO MAS Y MENOS VENDIDO
 	max_cant <- ventas[1]
 	min_cant <- ventas[1]
