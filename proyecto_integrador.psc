@@ -1,7 +1,7 @@
 //MENU BANCO
 SubProceso menu_banco (usuario, saldo_usuario)
-	Limpiar Pantalla
 	Definir selec_menu Como Entero
+	Limpiar Pantalla
 	Escribir "--------------------MENÚ--------------------"
 	Escribir "1. Consultar saldo"
 	Escribir "2. Depositar dinero"
@@ -16,9 +16,7 @@ SubProceso menu_banco (usuario, saldo_usuario)
 		2:
 			Deposito(usuario, saldo_usuario)
 		3:
-			Escribir "Ingresar la cantidad a retirar"
-			Leer Icant_ret
-			Retiro(usuario, saldo_cuenta, Icant_ret)
+			Retiro(usuario, saldo_usuario)
 		4:
 		
 		5:
@@ -34,6 +32,7 @@ SubProceso ConsultaSaldo (usuario, saldo_usuario)
 	//El usuario lo definimos en la función principal.
 	//El usuario es un número del 1 al 5 indicando el slot del arreglo en el que se guarda la información del usuario que estamos consultando.
 	Definir continuar Como Entero
+	Limpiar Pantalla
 	Escribir saldo_usuario
 	Escribir "----------Consulta de Saldo----------"
 	Si saldo_usuario = 0 Entonces //Le estamos pidiendo que revise el arreglo saldo_cuenta en el slot del usuario consultado
@@ -55,6 +54,7 @@ FinSubProceso
 SubProceso Deposito(usuario, saldo_usuario)
 	Definir cant_deposito Como Real
 	Definir continuar Como Entero
+	Limpiar Pantalla
 	Escribir "Por favor, ingrese la cantidad que desea depositar a su cuenta."
 	Leer cant_deposito
 	saldo_usuario <- saldo_usuario + cant_deposito
@@ -70,13 +70,36 @@ SubProceso Deposito(usuario, saldo_usuario)
 FinSubProceso
 
 //RETIROS
-SubProceso Retiro(usuario, saldo_cuenta, Icant_ret)
-	si saldo_cuenta[usuario] = 0 y saldo_cuenta[usuario] < Icant_ret Entonces
-		Escribir "Saldo insuficiente, porfavor escribir otra cantidad"
+SubProceso Retiro(usuario, saldo_usuario)
+	Definir cant_retiro Como Real
+	Definir continuar, cancelar_retiro Como Entero
+	Limpiar Pantalla
+	Escribir saldo_usuario
+	Escribir "Por favor, ingrese la cantidad que desea retirar de su cuenta:"
+	Leer cant_retiro
+	Mientras saldo_usuario = 0 O saldo_usuario < cant_retiro
+		Escribir "Saldo insuficiente. ¿Qué desea hacer?"
+		Escribir "Para ingresar una catidad diferente ingrese 0."
+		Escribir "Para volver al menú de operaciones ingrese 1."
+		Leer cancelar_retiro
+		Segun cancelar_retiro Hacer
+			0:
+				Escribir "Ingrese la cantidad que desea retirar de su cuenta:"
+				Leer cant_retiro
+			1:
+				menu_banco(usuario, saldo_usuario)
+		FinSegun
+	FinMientras
+	saldo_usuario <- saldo_usuario-cant_retiro
+	Escribir "La cantidad retirada es de $", cant_retiro
+	Escribir "Su nuevo saldo es de: ", saldo_usuario, " pesos."
+	Escribir "¿Quiere realizar otra transacción?"
+	Escribir "Escriba 1 para sí y 2 para no."
+	Leer continuar
+	Si continuar = 1
+		menu_banco(usuario, saldo_usuario)
 	SiNo
-		saldo_cuenta[usuario]<-saldo_cuenta[usuario] - Icant_ret
-		Escribir "La cantidad retirada es de $",Icant_ret
-		Escribir "Su nuevo saldo es de $",saldo_cuenta[usuario]," pesos."
+		Escribir "Gracias por su visita."
 	FinSi
 FinSubProceso
 
