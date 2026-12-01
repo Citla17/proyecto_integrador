@@ -12,11 +12,11 @@ SubProceso menu_banco (usuario, saldo_usuario, cuentas, saldo_cuenta)
 	Leer selec_menu
 	Segun selec_menu
 		1:
-			ConsultaSaldo(usuario, saldo_usuario, cuentas, saldo_cuentas)
+			ConsultaSaldo(usuario, saldo_usuario, cuentas, saldo_cuenta)
 		2:
-			Deposito(usuario, saldo_usuario, cuentas, saldo_cuentas)
+			Deposito(usuario, saldo_usuario, cuentas, saldo_cuenta)
 		3:
-			Retiro(usuario, saldo_usuario, cuentas, saldo_cuentas)
+			Retiro(usuario, saldo_usuario, cuentas, saldo_cuenta)
 		4:
 			Transferencia(usuario, saldo_usuario, cuentas, saldo_cuenta)		
 		5:
@@ -27,7 +27,7 @@ SubProceso menu_banco (usuario, saldo_usuario, cuentas, saldo_cuenta)
 FinSubProceso
 	
 //CONSULTA DE SALDO
-SubProceso ConsultaSaldo (usuario, saldo_usuario, cuentas, saldo_cuentas)
+SubProceso ConsultaSaldo (usuario, saldo_usuario, cuentas, saldo_cuenta)
 	//Este subproceso necesita 3 argumentos. El usuario, el arreglo que queremos consultar y la longitud del arreglo.
 	//El usuario lo definimos en la función principal.
 	//El usuario es un número del 1 al 5 indicando el slot del arreglo en el que se guarda la información del usuario que estamos consultando.
@@ -43,14 +43,14 @@ SubProceso ConsultaSaldo (usuario, saldo_usuario, cuentas, saldo_cuentas)
 	Escribir "Escriba 0 para regresar al menú y 1 para salir del programa."
 	Leer continuar
 	Si continuar = 0
-		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuentas)
+		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuenta)
 	SiNo
 		Escribir "Gracias por su visita."
 	FinSi
 FinSubProceso
 
 //DEPÓSITOS
-SubProceso Deposito(usuario, saldo_usuario, cuentas, saldo_cuentas)
+SubProceso Deposito(usuario, saldo_usuario, cuentas, saldo_cuenta)
 	Definir cant_deposito Como Real
 	Definir continuar Como Entero
 	Limpiar Pantalla
@@ -61,14 +61,14 @@ SubProceso Deposito(usuario, saldo_usuario, cuentas, saldo_cuentas)
 	Escribir "Escriba 0 para regresar al menú y 1 para salir del programa."
 	Leer continuar
 	Si continuar = 0
-		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuentas)
+		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuenta)
 	SiNo
 		Escribir "Gracias por su visita."
 	FinSi
 FinSubProceso
 
 //RETIROS
-SubProceso Retiro(usuario, saldo_usuario, cuentas, saldo_cuentas)
+SubProceso Retiro(usuario, saldo_usuario, cuentas, saldo_cuenta)
 	Definir cant_retiro Como Real
 	Definir continuar, cancelar_retiro Como Entero
 	Limpiar Pantalla
@@ -85,7 +85,7 @@ SubProceso Retiro(usuario, saldo_usuario, cuentas, saldo_cuentas)
 				Escribir "Ingrese la cantidad que desea retirar de su cuenta:"
 				Leer cant_retiro
 			0:
-				menu_banco(usuario, saldo_usuario, cuentas, saldo_cuentas)
+				menu_banco(usuario, saldo_usuario, cuentas, saldo_cuenta)
 		FinSegun
 	FinMientras
 	saldo_usuario <- saldo_usuario-cant_retiro
@@ -94,20 +94,21 @@ SubProceso Retiro(usuario, saldo_usuario, cuentas, saldo_cuentas)
 	Escribir "Escriba 0 para regresar al menú y 1 para salir del programa."
 	Leer continuar
 	Si continuar = 0
-		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuentas)
+		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuenta)
 	SiNo
 		Escribir "Gracias por su visita."
 	FinSi
 FinSubProceso
 
 //TRANSFERENCIAS 
-SubProceso Transferencia(usuario, saldo_usuario, cuentas, saldo_cuentas)
+SubProceso Transferencia(usuario, saldo_usuario, cuentas, saldo_cuenta)
 	Definir cant_transfer Como Real
-	Definir cancelar_trans, cuenta_destino Como Entero
+	Definir cancelar_trans, cuenta_destino, continuar Como Entero
 	Definir encontrado Como Logico
 	encontrado <- Falso
 	Escribir "Por favor, ingrese la cuenta destino a la que desea transferir."
 	Leer cuenta_destino
+	//Buscar si cuenta_destino está en el array cuentas.
 	Mientras encontrado = Falso Hacer
 		Para i<-1 Hasta 5 Hacer
 			Si cuentas[i] = cuenta_destino Entonces
@@ -125,6 +126,7 @@ SubProceso Transferencia(usuario, saldo_usuario, cuentas, saldo_cuentas)
 	FinMientras
 	Escribir "Por favor, ingrese la cantidad a transferir."
 	Leer cant_transfer
+	//Verificar que el usuario tenga el saldo suficiente para la transferencia.
 	Mientras saldo_usuario = 0 O saldo_usuario < cant_transfer
 		Escribir "Saldo insuficiente. ¿Qué desea hacer?"
 		Escribir "Para ingresar una catidad diferente ingrese 1."
@@ -135,21 +137,27 @@ SubProceso Transferencia(usuario, saldo_usuario, cuentas, saldo_cuentas)
 				Escribir "Por favor, ingrese la cantidad a transferir."
 				Leer cant_transfer
 			0:
-				menu_banco(usuario, saldo_usuario, cuentas, saldo_cuentas)
+				menu_banco(usuario, saldo_usuario, cuentas, saldo_cuenta)
 		FinSegun
 	FinMientras
+	//Actualizar saldo del destinatario
+	Escribir saldo_cuenta[usuario_destino]
+	saldo_cuenta[usuario_destino] <- saldo_cuenta[usuario_destino] + cant_transfer
+	Escribir saldo_cuenta[usuario_destino]
+	//Actualizar saldo emisor
+	Escribir saldo_usuario
+	saldo_usuario <- saldo_usuario - cant_transfer
+	Escribir saldo_usuario
+	Escribir "Se realizó una transferencia a la cuenta: ", cuenta_destino, " por la cantidad de ", cant_transfer, " pesos."
+	//Regresar al menú
+	Escribir "Escriba 0 para regresar al menú y 1 para salir del programa."
+	Leer continuar
+	Si continuar = 0
+		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuenta)
+	SiNo
+		Escribir "Gracias por su visita."
+	FinSi
 FinSubProceso
-
-
-    //Si saldo_cuenta[usuario] < Icant_transfer Entonces
-        //Escribir "Saldo insuficiente, por favor escribir otra cantidad"
-   // SiNo
-       // saldo_cuenta[usuario] <- saldo_cuenta[usuario] - Icant_transfer
-       // saldo_cuenta[destino] <- saldo_cuenta[destino] + Icant_transfer
-       // Escribir "La cantidad transferida es de $", Icant_transfer
-       // Escribir "Su nuevo saldo es de $", saldo_cuenta[usuario], " pesos."
-  //  FinSi
-// FinSubProceso
 
 //APP BANCARIA
 SubProceso banco
@@ -208,7 +216,7 @@ SubProceso banco
 		//Limpiar Pantalla
 		Escribir "Bienvenido a su cuenta. ¿En qué podemos ayudarle?"
 		//Limpiar Pantalla
-		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuentas)
+		menu_banco(usuario, saldo_usuario, cuentas, saldo_cuenta)
 	SiNo
 		Escribir "Esta cuenta no está registrada, favor de pasar a atención al cliente."
 	FinSi
