@@ -170,7 +170,7 @@ SubProceso banco
 	Escribir "-------------------- APP BANCARIA --------------------"
 	//Definir varibables
 	Definir num_cuenta, nip_ingresado, usuario, destino Como Entero
-	Definir saldo_usuario, Icant_dep, Icant_ret, Icant_transfer Como Real
+	Definir saldo_usuario Como Real
 	Definir encontrado Como Logico
 	Dimension cuentas[5], nip[5],saldo_cuenta[5]
 	
