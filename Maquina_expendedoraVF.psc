@@ -46,6 +46,7 @@ Algoritmo Maquina_expendedora
 	Mientras Opcion<>6 Hacer
 		// SELECCION DEL PRODUCTO
 		MostrarMenu(nombres, precios)
+		Leer Opcion
 		Limpiar Pantalla
 		Si Opcion>=1 Y Opcion<=5 Entonces
 			Precio <- precios[Opcion]
@@ -76,6 +77,7 @@ Algoritmo Maquina_expendedora
 				Si Moneda=10 Entonces
 					cantidadMonedas[4] <- cantidadMonedas[4]+1
 				FinSi
+				Limpiar Pantalla
 				Escribir 'Dinero ingresado: $', MontoIngresado
 				Si MontoIngresado<Precio Entonces
 					Escribir 'Dinero faltante: $', Precio-MontoIngresado
