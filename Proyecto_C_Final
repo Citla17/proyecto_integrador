@@ -1,7 +1,11 @@
  #include <stdio.h>
  #include <stdlib.h>
  #include <locale.h>
- #include <stdbool.h>
+#include <stdbool.h>
+
+// ==================================================
+//                APP BANCARIA
+// ==================================================
 
 //Menu del Banco
 void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]);
@@ -231,10 +235,182 @@ void banco(void){
 		printf("Esta cuenta no esta registrada, favor de pasar a atencion al cliente.\n");
 	}
 }
+// ==================================================
+//                FIN APP BANCARIA
+// ==================================================
+// ==================================================
+//                MAQUINA EXPENDEDORA
+// ==================================================
 
-//MÁQUINA EXPENDEDORA
+// Validar moneda
+bool validarMoneda(int moneda) {
+    if (moneda == 1 || moneda == 2 || moneda == 5 || moneda == 10) {
+        return true;
+    }
+    return false;
+}
 
+// Registrar moneda ingresada
+void Registrar_moneda(int moneda, int cantidadMonedas[]) {
+    switch (moneda) {
+        case 1:
+            cantidadMonedas[0]++;
+            break;
+        case 2:
+            cantidadMonedas[1]++;
+            break;
+        case 5:
+            cantidadMonedas[2]++;
+            break;
+        case 10:
+            cantidadMonedas[3]++;
+            break;
+    }
+}
+// Calcular cambio
+int CalcularCambio(int monto_ingresado, int precio) {
+    return monto_ingresado - precio;
+}
+
+// Menú de la máquina expendedora
+void Mostrar_Menu(char nombres[][30], int precios[]) {
+    int i;
+    system("cls");
+    printf("------------------------- MAQUINA EXPENDEDORA -------------------------\n");
+    printf("Bienvenido(a), tenemos disponibles las siguientes opciones:\n\n");
+
+    for (i = 0; i < 5; i++) {
+        printf("%d. %s - $%d\n", i + 1, nombres[i], precios[i]);
+    }
+
+    printf("6. Finalizar y mostrar reporte\n");
+    printf("\nPor favor, seleccione el número del producto:\n");
+}
+
+// Realizar compra
+void Realizar_compra(char nombres[][30], int precios[], int ventas[],
+                     int cantidadMonedas[], int opcion) {
+    int precio = precios[opcion];
+    int moneda, monto_ingresado = 0, cambio;
+
+    system("cls");
+    printf("Seleccionaste %s\n", nombres[opcion]);
+    printf("Precio del producto: $%d\n", precio);
+    printf("La máquina acepta monedas de $1, $2, $5 y $10.\n");
+    printf("La máquina SÍ da cambio.\n");
+
+    while (monto_ingresado < precio) {
+        printf("\nEscriba el monto de la moneda ingresada:\n");
+        scanf("%d", &moneda);
+        
+        system("cls");
+        printf("Seleccionaste %s\n", nombres[opcion]);
+        printf("Precio del producto: $%d\n", precio);
+
+        if (validarMoneda(moneda)) {
+            monto_ingresado += moneda;
+            Registrar_moneda(moneda, cantidadMonedas);
+        } else {
+            printf("Moneda no válida.\n");
+        }
+
+        printf("Dinero ingresado: $%d\n", monto_ingresado);
+
+        if (monto_ingresado < precio) {
+            printf("Dinero faltante: $%d\n", precio - monto_ingresado);
+        }
+    }
+system("cls");
+    cambio = CalcularCambio(monto_ingresado, precio);
+
+    printf("Pago completado.\n");
+    printf("Su cambio es: $%d\n", cambio);
+    printf("Retire su producto: %s\n", nombres[opcion]);
+
+    ventas[opcion]++;
+
+    printf("\nGracias por su compra.\n");
+    system("pause");
+}
+
+// Mostrar reporte de servicio
+void MostrarReporte(char nombres[][30], int ventas[],
+                    int monedas[], int cantidadMonedas[]) {
+    int i, max_cant = ventas[0], min_cant = ventas[0];
+
+    for (i = 1; i < 5; i++) {
+        if (ventas[i] > max_cant) {
+            max_cant = ventas[i];
+        }
+        if (ventas[i] < min_cant) {
+            min_cant = ventas[i];
+        }
+    }
+ system("cls");
+    printf("========================================\n");
+    printf("        INFORMACION DE SERVICIO\n");
+    printf("========================================\n");
+    printf("Productos comprados y cantidades:\n");
+
+    for (i = 0; i < 5; i++) {
+        printf("- %s: %d unidad(es)\n", nombres[i], ventas[i]);
+    }
+
+    if (max_cant == 0) {
+        printf("\nNo se realizaron ventas.\n");
+    } else {
+        printf("----------------------------------------\n");
+        printf("Producto(s) MAS comprado(s) con %d unidad(es):\n", max_cant);
+        for (i = 0; i < 5; i++) {
+            if (ventas[i] == max_cant) {
+                printf(" * %s\n", nombres[i]);
+            }
+        }
+
+        printf("----------------------------------------\n");
+        printf("Producto(s) MENOS comprado(s) con %d unidad(es):\n", min_cant);
+        for (i = 0; i < 5; i++) {
+            if (ventas[i] == min_cant) {
+                printf(" * %s\n", nombres[i]);
+            }
+        }
+    }
+
+    printf("----------------------------------------\n");
+    printf("Monedas introducidas en la máquina:\n");
+    for (i = 0; i < 4; i++) {
+        printf("$%d: %d moneda(s)\n", monedas[i], cantidadMonedas[i]);
+    }
+    printf("========================================\n");
+}
+// MAQUINA EXPENDEDORA
+void Maquina_expendedora(void) {
+    int seleccion = 0;
+
+    char nombres[5][30] = {"Coca-Cola", "Squirt", "Fanta", "Manzanita", "Agua Bonafont"};
+    int precios[5] = {22, 18, 15, 12, 10};
+    int ventas[5] = {0, 0, 0, 0, 0};
+    int monedas[4] = {1, 2, 5, 10};
+    int cantidadMonedas[4] = {0, 0, 0, 0};
+
+    while (seleccion != 6) {
+        Mostrar_Menu(nombres, precios);
+        scanf("%d", &seleccion);
+        if (seleccion >= 1 && seleccion <= 5) {
+            Realizar_compra(nombres, precios, ventas, cantidadMonedas, seleccion - 1);
+        } else if (seleccion != 6) {
+            system("cls");
+            printf("Opción no válida, vuelva a intentarlo.\n");
+            system("pause");
+        }
+    }
+
+    MostrarReporte(nombres, ventas, monedas, cantidadMonedas);
+}
  
+// ==================================================
+//                FIN MAQUINA EXPENDEDORA
+// ==================================================
  int main () {
  	//Formato
  	setlocale(LC_ALL, "Spanish");
@@ -276,7 +452,7 @@ void banco(void){
  			banco();
  			break;
  		case 2:
- 			printf("\n2. Máquina expendedora de refrescos.\n");
+ 			Maquina_expendedora();
  			break;
  		case 0:
  			printf("\nFinalizando el programa.\n");
