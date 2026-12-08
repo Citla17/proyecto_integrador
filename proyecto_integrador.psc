@@ -227,7 +227,7 @@ SubProceso banco
 	FinSi
 FinSubProceso
 
-//MENU MAQUINA 
+//MENU MAQUINA EXPENDEDORA
 	SubProceso Mostrar_Menu(nombres, precios)
 		Definir i Como Entero
 		Escribir "===== MAQUINA EXPENDEDORA ====="
@@ -272,7 +272,7 @@ SubProceso Registrar_moneda(Moneda, cantidadMonedas)
     FinSegun
 FinSubProceso
 
-
+	//REALIZACION DE COMPRA 
 SubProceso Realizar_compra(nombres, precios, ventas, cantidadMonedas, Opcion)
     Definir Precio, Moneda, MontoIngresado, Cambio Como Entero
 	
@@ -288,7 +288,7 @@ SubProceso Realizar_compra(nombres, precios, ventas, cantidadMonedas, Opcion)
     Mientras MontoIngresado < Precio Hacer
         Escribir "Escriba el monto de la moneda ingresada:"
         Leer Moneda
-		
+		Limpiar Pantalla
         Si validarMoneda(Moneda) Entonces
             MontoIngresado <- MontoIngresado + Moneda
             Registrar_moneda(Moneda, cantidadMonedas)
@@ -302,6 +302,7 @@ SubProceso Realizar_compra(nombres, precios, ventas, cantidadMonedas, Opcion)
             Escribir "Dinero faltante: $", Precio - MontoIngresado
         FinSi
     FinMientras
+	Limpiar Pantalla
 	// CALCULO DEL CAMBIO
     Cambio <- CalcularCambio(MontoIngresado, Precio)
 	
@@ -375,6 +376,51 @@ FinSi
     FinPara
 	
     Escribir "========================================"
+FinSubProceso
+
+SubProceso Maquina_expendedora
+    // DEFINICION DE VARIABLES
+    Definir nombres Como Cadena
+    Definir ventas, precios, monedas, cantidadMonedas Como Entero
+    Definir N, i Como Entero
+	
+    Dimension nombres[5]
+    Dimension ventas[5]
+    Dimension precios[5]
+    Dimension monedas[4]
+    Dimension cantidadMonedas[4]
+	
+    // INICIALIZACION DE ARREGLOS
+    Declarar_arreglos(nombres, precios, monedas)
+	
+    Para i <- 1 Hasta 5 Hacer
+        ventas[i] <- 0
+    FinPara
+	
+    Para i <- 1 Hasta 4 Hacer
+        cantidadMonedas[i] <- 0
+    FinPara
+	N<-0 
+    // CICLO PRINCIPAL
+    Mientras N <> 6 Hacer
+		
+        Mostrar_Menu(nombres, precios)
+        Leer N
+        Limpiar Pantalla
+		
+        Si N >= 1 Y N <= 5 Entonces
+            Realizar_compra(nombres, precios, ventas, cantidadMonedas, N)
+        SiNo
+            Si N <> 6 Entonces
+                Escribir "Opcion no valida. Intente de nuevo."
+            FinSi
+        FinSi
+		
+    FinMientras
+	
+    // REPORTE FINAL
+    MostrarReporte(nombres, ventas, monedas, cantidadMonedas)
+	
 FinSubProceso
 // FUNCION PARA CALCULAR EL CAMBIO
 Funcion cambio <- CalcularCambio(MontoIngresado, precio)
