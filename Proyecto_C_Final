@@ -1,6 +1,7 @@
  #include <stdio.h>
  #include <stdlib.h>
  #include <locale.h>
+ #include <stdbool.h>
 
 //Menu del Banco
 void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]);
