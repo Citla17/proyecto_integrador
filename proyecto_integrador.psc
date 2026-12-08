@@ -227,15 +227,19 @@ SubProceso banco
 	FinSi
 FinSubProceso
 
-SubProceso Maquina_expendedora
-	Escribir "-------------------- APP MÁQUINA EXPENDEDORA --------------------"
-	// DEFINICION DE VARIABLES
-	Definir nombres Como Cadena
-	Definir ventas, precios Como Entero
-	Definir Opcion, Precio, Moneda, MontoIngresado, Cambio, monedas, cantidadMonedas Como Entero
-	Definir i, max_cant, min_cant Como Entero
-	Dimensionar nombres(5), ventas(5), precios(5)
-	Dimensionar monedas(4), cantidadMonedas(4)
+//MENU MAQUINA 
+	SubProceso Mostrar_Menu(nombres, precios)
+		Definir i Como Entero
+		Escribir "===== MAQUINA EXPENDEDORA ====="
+		Escribir 'Bienvenido(a), tenemos disponibles las siguientes refrescantes opciones:'
+		Para i <- 1 Hasta 5 Hacer
+			Escribir i, ". ", nombres[i], " - $", precios[i]
+		FinPara
+		Escribir '6. Finalizar y mostrar reporte'
+		Escribir 'Por favor, seleccione el numero del producto que desea comprar:'	
+	FinSubProceso
+
+SubProceso Declarar_arreglos(nombres, precios, monedas)	
 	// NOMBRES DE LOS PRODUCTOS
 	nombres[1] <- 'Coca-Cola'
 	nombres[2] <- 'Squirt'
@@ -253,117 +257,138 @@ SubProceso Maquina_expendedora
 	monedas[2] <- 2
 	monedas[3] <- 5
 	monedas[4] <- 10
-	// INICIALIZACION DE CONTADORES
-	Para i<-1 Hasta 5 Con Paso 1 Hacer
-		ventas[i] <- 0
-	FinPara
-	Para i<-1 Hasta 4 Con Paso 1 Hacer
-		cantidadMonedas[i] <- 0
-	FinPara
-	// CICLO PRINCIPAL DE LA MAQUINA EXPENDEDORA
-	Mientras Opcion<>6 Hacer
-		// SELECCION DEL PRODUCTO
-		Escribir '===== MAQUINA EXPENDEDORA ====='
-		Escribir 'Bienvenido(a), tenemos disponibles las siguientes refrescantes opciones:'
-		Para i<-1 Hasta 5 Con Paso 1 Hacer
-			Escribir i, '. ', nombres[i], ' - $', precios[i]
-		FinPara
-		Escribir '6. Finalizar y mostrar reporte'
-		Escribir 'Por favor, seleccione el numero del producto que desea comprar:'
-		Leer Opcion
-		Limpiar Pantalla
-		Si Opcion>=1 Y Opcion<=5 Entonces
-			Precio <- precios[Opcion]
-			MontoIngresado <- 0
-			Escribir 'Seleccionaste ', nombres[Opcion]
-			Escribir 'Precio del producto: $', Precio
-			// COBRO DEL PRODUCTO
-			Escribir 'Por favor, ingrese el monto total de la compra.'
-			Escribir 'La maquina acepta monedas de $1, $2, $5 y $10.'
-			Escribir 'La maquina SI da cambio.'
-			Mientras MontoIngresado<Precio Hacer
-				Escribir 'Escriba el monto de la moneda ingresada:'
-				Leer Moneda
-				Si Moneda=1 O Moneda=2 O Moneda=5 O Moneda=10 Entonces
-					MontoIngresado <- MontoIngresado+Moneda
-				SiNo
-					Escribir 'Moneda no valida'
-				FinSi
-				Si Moneda=1 Entonces
-					cantidadMonedas[1] <- cantidadMonedas[1]+1
-				FinSi
-				Si Moneda=2 Entonces
-					cantidadMonedas[2] <- cantidadMonedas[2]+1
-				FinSi
-				Si Moneda=5 Entonces
-					cantidadMonedas[3] <- cantidadMonedas[3]+1
-				FinSi
-				Si Moneda=10 Entonces
-					cantidadMonedas[4] <- cantidadMonedas[4]+1
-				FinSi
-				Escribir 'Dinero ingresado: $', MontoIngresado
-				Si MontoIngresado<Precio Entonces
-					Escribir 'Dinero faltante: $', Precio-MontoIngresado
-				FinSi
-			FinMientras
-			// CALCULO DEL CAMBIO
-			Cambio <- MontoIngresado-Precio
-			Escribir 'Pago completado.'
-			Escribir 'Su cambio es: $', Cambio
-			Escribir 'Retire su producto: ', nombres[Opcion]
-			// REGISTRO DE LA VENTA
-			ventas[Opcion] <- ventas[Opcion]+1
-			Escribir 'Gracias por su compra.'
-			Escribir 'Presione enter para regresar al menú de opciones.'
-			Esperar Tecla
-			Limpiar Pantalla
-		SiNo
-			Si Opcion<>6 Entonces
-				Escribir 'Opcion no valida. Intente de nuevo.'
-			FinSi
-		FinSi
-	FinMientras
+FinSubProceso
+
+SubProceso Registrar_moneda(Moneda, cantidadMonedas)
+    Segun Moneda Hacer
+        1:
+            cantidadMonedas[1] <- cantidadMonedas[1] + 1
+        2:
+            cantidadMonedas[2] <- cantidadMonedas[2] + 1
+        5:
+            cantidadMonedas[3] <- cantidadMonedas[3] + 1
+        10:
+            cantidadMonedas[4] <- cantidadMonedas[4] + 1
+    FinSegun
+FinSubProceso
+
+
+SubProceso Realizar_compra(nombres, precios, ventas, cantidadMonedas, Opcion)
+    Definir Precio, Moneda, MontoIngresado, Cambio Como Entero
+	
+    Precio <- precios[Opcion]
+    MontoIngresado <- 0
+	
+    Escribir "Seleccionaste ", nombres[Opcion]
+    Escribir "Precio del producto: $", Precio
+    Escribir "Por favor, ingrese el monto total de la compra."
+    Escribir "La maquina acepta monedas de $1, $2, $5 y $10."
+    Escribir "La maquina SI da cambio."
+	
+    Mientras MontoIngresado < Precio Hacer
+        Escribir "Escriba el monto de la moneda ingresada:"
+        Leer Moneda
+		
+        Si validarMoneda(Moneda) Entonces
+            MontoIngresado <- MontoIngresado + Moneda
+            Registrar_moneda(Moneda, cantidadMonedas)
+        SiNo
+            Escribir "Moneda no valida"
+        FinSi
+		
+        Escribir "Dinero ingresado: $", MontoIngresado
+		
+        Si MontoIngresado < Precio Entonces
+            Escribir "Dinero faltante: $", Precio - MontoIngresado
+        FinSi
+    FinMientras
+	// CALCULO DEL CAMBIO
+    Cambio <- CalcularCambio(MontoIngresado, Precio)
+	
+    Escribir "Pago completado."
+    Escribir "Su cambio es: $", Cambio
+    Escribir "Retire su producto: ", nombres[Opcion]
+	
+	// REGISTRO DE LA VENTA
+    ventas[Opcion] <- ventas[Opcion] + 1
+	
+    Escribir "Gracias por su compra."
+    Escribir "Presione enter para regresar al menu."
+    Esperar Tecla
+    Limpiar Pantalla
+FinSubProceso
+
+
+SubProceso MostrarReporte(nombres, ventas, monedas, cantidadMonedas)
+    Definir i, max_cant, min_cant Como Entero
 	
 	// DETERMINACION DEL PRODUCTO MAS Y MENOS VENDIDO
-	max_cant <- ventas[1]
-	min_cant <- ventas[1]
-	Para i<-2 Hasta 5 Con Paso 1 Hacer
-		Si ventas[i]>max_cant Entonces
-			max_cant <- ventas[i]
-		FinSi
-		Si ventas[i]<min_cant Entonces
-			min_cant <- ventas[i]
-		FinSi
-	FinPara
+    max_cant <- ventas[1]
+    min_cant <- ventas[1]
+	
+    Para i <- 2 Hasta 5 Hacer
+        Si ventas[i] > max_cant Entonces
+            max_cant <- ventas[i]
+        FinSi
+		
+        Si ventas[i] < min_cant Entonces
+            min_cant <- ventas[i]
+        FinSi
+    FinPara
+	
 	// REPORTE DE SERVICIO
-	Escribir '========================================'
-	Escribir '        INFORMACION DE SERVICIO'
-	Escribir '========================================'
-	Escribir 'Productos comprados y cantidades:'
-	Para i<-1 Hasta 5 Con Paso 1 Hacer
-		Escribir '- ', nombres[i], ': ', ventas[i], ' unidad(es)'
-	FinPara
-	Escribir '----------------------------------------'
-	Escribir 'Producto(s) MAS comprado(s) con ', max_cant, ' unidad(es):'
-	Para i<-1 Hasta 5 Con Paso 1 Hacer
-		Si ventas[i]=max_cant Entonces
-			Escribir ' * ', nombres[i]
-		FinSi
-	FinPara
-	Escribir '----------------------------------------'
-	Escribir 'Producto(s) MENOS comprado(s) con ', min_cant, ' unidad(es):'
-	Para i<-1 Hasta 5 Con Paso 1 Hacer
-		Si ventas[i]=min_cant Entonces
-			Escribir ' * ', nombres[i]
-		FinSi
-	FinPara
-	Escribir '----------------------------------------'
-	Escribir 'Monedas introducidas en la maquina:'
-	Para i<-1 Hasta 4 Hacer
-		Escribir '$', monedas[i], ': ', cantidadMonedas[i], ' moneda(s)'
-	FinPara
-	Escribir '========================================'
+    Escribir "========================================"
+    Escribir "        INFORMACION DE SERVICIO"
+    Escribir "========================================"
+    Escribir "Productos comprados y cantidades:"
+	
+    Para i <- 1 Hasta 5 Hacer
+        Escribir "- ", nombres[i], ": ", ventas[i], " unidad(es)"
+    FinPara
+Si max_cant = 0 Entonces
+        Escribir "No se realizaron ventas."
+SiNo
+		Escribir "----------------------------------------"
+		Escribir "Producto(s) MAS comprado(s) con ", max_cant, " unidad(es):"
+	
+    Para i <- 1 Hasta 5 Hacer
+        Si ventas[i] = max_cant Entonces
+            Escribir " * ", nombres[i]
+        FinSi
+    FinPara
+	
+    Escribir "----------------------------------------"
+    Escribir "Producto(s) MENOS comprado(s) con ", min_cant, " unidad(es):"
+	
+    Para i <- 1 Hasta 5 Hacer
+        Si ventas[i] = min_cant Entonces
+            Escribir " * ", nombres[i]
+        FinSi
+    FinPara
+FinSi
+
+    Escribir "----------------------------------------"
+    Escribir "Monedas introducidas en la maquina:"
+	
+    Para i <- 1 Hasta 4 Hacer
+        Escribir "$", monedas[i], ": ", cantidadMonedas[i], " moneda(s)"
+    FinPara
+	
+    Escribir "========================================"
 FinSubProceso
+// FUNCION PARA CALCULAR EL CAMBIO
+Funcion cambio <- CalcularCambio(MontoIngresado, precio)
+    cambio <- MontoIngresado - precio
+FinFuncion
+
+// FUNCION PARA VALIDAR LAS MONEDAS
+Funcion validar <- validarMoneda(Moneda)
+    Si Moneda = 1 O Moneda = 2 O Moneda = 5 O Moneda = 10 Entonces
+        validar <- Verdadero
+    SiNo
+        validar <- Falso
+    FinSi
+FinFuncion
 
 Algoritmo proyecto_integrador
 	Definir programa Como Entero
