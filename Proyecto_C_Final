@@ -1,0 +1,146 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <locale.h>
+ 
+
+//Menú banco
+void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]){
+	int selec_menu;
+	system("cls");
+	printf("-------------------- MENU --------------------\n");
+    printf("1. Consultar saldo\n");
+    printf("2. Depositar dinero\n");
+    printf("3. Retirar dinero\n");
+    printf("4. Hacer una transferencia\n");
+    printf("5. Finalizar aplicación\n");
+    printf("Escriba el numero de la transacción:\n");
+    scanf("%d", &selec_menu);
+    while (selec_menu < 1 || selec_menu > 5) {
+            printf("Ingrese un numero entre 1 y 5:\n");
+            scanf("%d", &selec_menu);
+    }
+    switch (selec_menu) {
+            case 1:
+                //ConsultaSaldo(usuario, saldo_usuario, cuentas, saldo_cuenta);
+                printf("\nCS\n");
+                return;
+
+            case 2:
+                //Deposito(usuario, saldo_usuario, cuentas, saldo_cuenta);
+                printf("\nD\n");
+                return;
+
+            case 3:
+                //Retiro(usuario, saldo_usuario, cuentas, saldo_cuenta);
+                printf("\nR\n");
+                return;
+
+            case 4:
+                //Transferencia(usuario, saldo_usuario, cuentas, saldo_cuenta);
+                printf("\nT\n");
+                return;
+
+            case 5:
+                printf("\nGracias por su visita.\n");
+                return;
+        }
+}
+//Consulta de saldo
+//Depósitos
+//Retiros
+//Transferencias
+
+//APP BANCARIA
+void banco(void){
+	//variables
+	int num_cuenta, nip_ingresado, usuario, destino, i;
+	float saldo_usuario;
+	bool encontrado;
+	//arrays
+	int cuentas[5] = {11111,22222,33333,44444,55555}, nip[5]={1111,2222,3333,4444,5555};
+	float saldo_cuenta[5]={10000,20000,30000,40000,50000};
+	system("cls");
+	printf("------------------------- APP BANCARIA -------------------------");
+	printf("\nBienvenido, por favor, ingrese su número de cuenta\n");
+	scanf("%d", &num_cuenta);
+ 	for (i = 0; i < 5; i++) {
+        if (cuentas[i] == num_cuenta) {
+            usuario = i;
+            encontrado = true;
+            break;
+        } else{
+        	encontrado = false;
+		}
+    }
+    printf("\n%d\n", encontrado);
+	if (encontrado == true) {
+		printf("Cuenta valida, por favor ingrese su NIP:\n");
+		scanf("%d", &nip_ingresado);
+		while (nip_ingresado != nip[usuario]) {
+            printf("NIP incorrecto, vuelva a intentarlo:\n");
+            scanf("%d", &nip_ingresado);
+		}
+		saldo_usuario = saldo_cuenta[usuario];
+		printf("\nBienvenido a su cuenta. ¿En qué podemos ayudarle?\n");
+		menu_banco(usuario, cuentas, saldo_usuario, saldo_cuenta);
+	} else {
+		printf("Esta cuenta no esta registrada, favor de pasar a atencion al cliente.\n");
+	}
+}
+
+//MÁQUINA EXPENDEDORA
+
+ 
+ int main () {
+ 	//Formato
+ 	setlocale(LC_ALL, "Spanish");
+ 	setlocale(LC_NUMERIC, "C");
+ 	
+ 	//Variables
+ 	int programa;
+ 	
+ 	//Portada
+ 	printf("--------------------------------------------------");
+ 	printf("\n\tUniversidad Nacional Autónoma de México\n");
+ 	printf("\n\t\tFacultad de Ingeniería\n");
+ 	printf("\n\tAsignatura: Pensamiento Computacional\n");
+ 	printf("\n\tProfesor: Ing. Sergio Valdez Sánchez\n");
+ 	printf("\n\n\t\tPROYECTO INTEGRADOR\n\n");
+ 	printf("\n\tEquipo 2\n");
+ 	printf("\n\tIntegrantes:\n");
+ 	printf("\n\tDiana Citlalli López Hernández\n");
+ 	printf("\n\tSandoval Díaz Regina\n");
+ 	printf("\n\tTan Huang Ga Lin\n");
+ 	printf("\n\tTrejo Paredes Naomi\n");
+ 	printf("\n--------------------------------------------------");
+ 	printf("\n\n\n\nPresione ENTER para continuar...");
+ 	getchar();
+ 	system("cls");
+ 	
+ 	//Menú de programas
+ 	printf("\nBienvenido(a) a nuestro Proyecto Integrador. Contamos con los siguientes programas:\n");
+ 	printf("\n1. Aplicación bancaria.\n");
+ 	printf("\n2. Máquina expendedora de refrescos.\n");
+ 	printf("\nPor favor, introduzca el número del programa que desea ejecutar o presione 0 para finalizar el programa.\n");
+ 	scanf("%d", &programa);
+ 	while (programa != 1 && programa != 2 && programa != 0){
+ 		printf("\nEntrada no válida, por favor ingrese 0, 1 o 2.\n");
+ 		scanf("%d", &programa);
+ 	}
+ 	switch (programa){
+ 		case 1:
+ 			banco();
+ 			break;
+ 		case 2:
+ 			printf("\n2. Máquina expendedora de refrescos.\n");
+ 			break;
+ 		case 0:
+ 			printf("\nFinalizando el programa.\n");
+ 			break;
+ 		default:
+ 			printf("Opción no válida, por favor ingrese 0, 1 o 2");
+ 			
+	 }
+ 	
+ return 0;
+ }
