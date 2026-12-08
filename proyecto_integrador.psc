@@ -175,11 +175,11 @@ SubProceso banco
 	Dimension cuentas[5], nip[5],saldo_cuenta[5]
 	
 	//Asignación directa de números de cuentas y NIP
-	cuentas[1] <- 309191051
-	cuentas[2] <- 309191052
-	cuentas[3] <- 309191053
-	cuentas[4] <- 309191054
-	cuentas[5] <- 309191055
+	cuentas[1] <- 1111111111
+	cuentas[2] <- 2222222222
+	cuentas[3] <- 3333333333
+	cuentas[4] <- 4444444444
+	cuentas[5] <- 5555555555
 	
 	nip[1] <- 1111
 	nip[2] <- 2222
