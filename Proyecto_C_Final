@@ -22,7 +22,7 @@ void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cue
     switch (selec_menu) {
             case 1:
                 //ConsultaSaldo(usuario, saldo_usuario, cuentas, saldo_cuenta);
-                printf("\nCS\n");
+                //printf("\nCS\n");
                 return;
 
             case 2:
