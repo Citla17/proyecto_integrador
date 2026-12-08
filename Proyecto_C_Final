@@ -1,7 +1,159 @@
  #include <stdio.h>
  #include <stdlib.h>
  #include <locale.h>
- 
+
+//Menu del Banco
+void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]);
+
+//Consulta de saldo
+void ConsultaSaldo(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]) {
+	int continuar;
+	system("cls");
+	printf("---------- CONSULTA DE SALDO ----------\n");
+	if (saldo_usuario == 0) {
+        printf("Estimado cliente, no cuenta con saldo en su cuenta.\n");
+    } else {
+        printf("\nSu saldo es de: $%.2f pesos.\n", saldo_usuario);
+    }
+    printf("\nEscriba 0 para regresar al menu y 1 para salir del programa.\n");
+    scanf("%d", &continuar);
+    if (continuar == 0) {
+        menu_banco(usuario, cuentas, saldo_usuario, saldo_cuenta);
+    } else {
+        printf("Gracias por su visita.\n");
+    }
+} 
+
+//Depósitos
+void Deposito(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]){
+	float cant_deposito;
+	int continuar;
+	system("cls");
+	printf("Por favor, ingrese la cantidad que desea depositar a su cuenta:\n");
+	scanf("%f", &cant_deposito);
+	while (cant_deposito <= 0) {
+        printf("Tiene que ingresar una cantidad mayor a 0.\n");
+        scanf("%f", &cant_deposito);
+	}
+	saldo_usuario += cant_deposito;
+	printf("Su nuevo saldo es de: $%.2f pesos.\n", saldo_usuario);
+	printf("Escriba 0 para regresar al menu y 1 para salir del programa.\n");
+    scanf("%d", &continuar);
+    if (continuar == 0) {
+        menu_banco(usuario, cuentas, saldo_usuario, saldo_cuenta);
+    } else {
+        printf("Gracias por su visita.\n");
+    }
+}
+
+//Retiros
+void Retiro(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]){
+	float cant_retiro;
+	int continuar, cancelar_retiro;
+	system("cls");
+	printf("Por favor, ingrese la cantidad que desea retirar de su cuenta:\n");
+	scanf("%f", &cant_retiro);
+	while (cant_retiro <= 0) {
+        printf("Tiene que ingresar una cantidad mayor a 0.\n");
+        scanf("%f", &cant_retiro);
+    }
+	while (saldo_usuario < cant_retiro) {
+		printf("Saldo insuficiente. Que desea hacer?\n");
+		printf("Para ingresar una catidad diferente ingrese 1.\n");
+        printf("Para volver al menú de operaciones ingrese 0.\n");
+        scanf("%d", &cancelar_retiro);
+        switch (cancelar_retiro){
+        	case 1:
+        		printf("Ingrese la cantidad que desea retirar de su cuenta:\n");
+    			scanf("%f", &cant_retiro);
+    			break;
+    		case 0:
+    			menu_banco(usuario, cuentas, saldo_usuario, saldo_cuenta);
+    			return;
+		}
+	}
+	saldo_usuario -= cant_retiro;
+	printf("La cantidad retirada es de: $%.2f\n", cant_retiro);
+	printf("Su nuevo saldo es de: $%.2f pesos.\n", saldo_usuario);
+	printf("Escriba 0 para regresar al menu y 1 para salir del programa.\n");
+    scanf("%d", &continuar);
+    if (continuar == 0) {
+        menu_banco(usuario, cuentas, saldo_usuario, saldo_cuenta);
+    } else {
+        printf("Gracias por su visita.\n");
+    }
+}
+//Transferencias
+void Transferencia(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]) {
+    float cant_transfer;
+    int cancelar_trans, cuenta_destino, continuar, usuario_destino, i;
+    bool encontrado = false;
+
+    system("cls");
+    printf("---------- TRANSFERENCIAS ----------\n");
+    printf("Por favor, ingrese la cuenta destino a la que desea transferir:\n");
+    scanf("%d", &cuenta_destino);
+
+    // Buscar si cuenta_destino está en el array cuentas
+    while (encontrado == false) {
+        for (i = 0; i < 5; i++) {
+            if (cuentas[i] == cuenta_destino) {
+                usuario_destino = i;
+                encontrado = true;
+                break;
+            }
+        }
+        if (encontrado == false) {
+            printf("La cuenta destino no se encuentra registrada.\n");
+            printf("Por favor, ingrese una cuenta valida:\n");
+            scanf("%d", &cuenta_destino);
+        }
+    }
+
+    printf("Por favor, ingrese la cantidad a transferir:\n");
+    scanf("%f", &cant_transfer);
+
+    while (cant_transfer <= 0) {
+        printf("Tiene que ingresar una cantidad mayor a 0, intentelo nuevamente:\n");
+        scanf("%f", &cant_transfer);
+    }
+
+    // Verificar que el usuario tenga el saldo suficiente para la transferencia
+    while (saldo_usuario == 0 || saldo_usuario < cant_transfer) {
+        printf("Saldo insuficiente. ¿Que desea hacer?\n");
+        printf("Para ingresar una cantidad diferente ingrese 1.\n");
+        printf("Para volver al menu de operaciones ingrese 0.\n");
+        scanf("%d", &cancelar_trans);
+
+        switch (cancelar_trans) {
+            case 1:
+                printf("Por favor, ingrese la cantidad a transferir:\n");
+                scanf("%f", &cant_transfer);
+                break;
+            case 0:
+                menu_banco(usuario, cuentas, saldo_usuario, saldo_cuenta);
+                return;
+        }
+    }
+
+    // Actualizar saldo del destinatario
+    saldo_cuenta[usuario_destino] += cant_transfer;
+    // Actualizar saldo emisor
+    saldo_usuario -= cant_transfer;
+    saldo_cuenta[usuario] = saldo_usuario; // Mantiene actualizado el arreglo principal
+
+    printf("Se realizo una transferencia a la cuenta %d por la cantidad de $%.2f pesos.\n", cuenta_destino, cant_transfer);
+    printf("Su nuevo saldo es de: $%.2f pesos.\n", saldo_usuario);
+
+    // Regresar al menú
+    printf("Escriba 0 para regresar al menu y 1 para salir del programa.\n");
+    scanf("%d", &continuar);
+    if (continuar == 0) {
+        menu_banco(usuario, cuentas, saldo_usuario, saldo_cuenta);
+    } else {
+        printf("Gracias por su visita.\n");
+    }
+}
 
 //Menú banco
 void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cuenta[]){
@@ -13,7 +165,7 @@ void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cue
     printf("3. Retirar dinero\n");
     printf("4. Hacer una transferencia\n");
     printf("5. Finalizar aplicación\n");
-    printf("Escriba el numero de la transacción:\n");
+    printf("\nEscriba el numero de la transacción:\n");
     scanf("%d", &selec_menu);
     while (selec_menu < 1 || selec_menu > 5) {
             printf("Ingrese un numero entre 1 y 5:\n");
@@ -21,23 +173,19 @@ void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cue
     }
     switch (selec_menu) {
             case 1:
-                //ConsultaSaldo(usuario, saldo_usuario, cuentas, saldo_cuenta);
-                printf("\nCS\n");
+                ConsultaSaldo(usuario, cuentas, saldo_usuario, saldo_cuenta);
                 return;
 
             case 2:
-                //Deposito(usuario, saldo_usuario, cuentas, saldo_cuenta);
-                printf("\nD\n");
+                Deposito(usuario, cuentas, saldo_usuario, saldo_cuenta);
                 return;
 
             case 3:
-                //Retiro(usuario, saldo_usuario, cuentas, saldo_cuenta);
-                printf("\nR\n");
+                Retiro(usuario, cuentas, saldo_usuario, saldo_cuenta);
                 return;
 
             case 4:
-                //Transferencia(usuario, saldo_usuario, cuentas, saldo_cuenta);
-                printf("\nT\n");
+                Transferencia(usuario, cuentas, saldo_usuario, saldo_cuenta);
                 return;
 
             case 5:
@@ -45,10 +193,6 @@ void menu_banco(int usuario, int cuentas[], float saldo_usuario, float saldo_cue
                 return;
         }
 }
-//Consulta de saldo
-//Depósitos
-//Retiros
-//Transferencias
 
 //APP BANCARIA
 void banco(void){
@@ -72,7 +216,6 @@ void banco(void){
         	encontrado = false;
 		}
     }
-    printf("\n%d\n", encontrado);
 	if (encontrado == true) {
 		printf("Cuenta valida, por favor ingrese su NIP:\n");
 		scanf("%d", &nip_ingresado);
